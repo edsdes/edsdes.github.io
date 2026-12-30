@@ -1,0 +1,110 @@
+/* Match the article's own paper, with no readable text under the veil. */
+#private-reader [hidden] { display: none !important; }
+#private-reader .private-veil {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  padding: 2rem 0;
+  min-height: 19rem;
+  overflow: hidden;
+  color: var(--font-color);
+}
+#private-reader .private-paper {
+  position: absolute;
+  inset: .3rem .2rem;
+  z-index: -1;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+  opacity: .44;
+  filter: blur(4.2px);
+  line-height: 2.1;
+  font-size: 1rem;
+  text-align: left;
+  mask-image: linear-gradient(transparent, #000 12%, #000 82%, transparent);
+}
+/* Fixed decorative copy. The real article never participates in this texture. */
+#private-reader .private-paper::before {
+  white-space: pre-wrap;
+  content: "　　风把书签吹到了下一页，窗外的树影轻轻晃动。天色还早，桌上放着一封没有拆开的信。纸张有些发旧，墨迹却还很清楚。沿着河堤走过小桥，转角的小店还亮着灯。\A\A　　车站有一只打盹的猫。末班车驶过，街灯一盏一盏地亮起来。远处有人收起晾晒的被单，慢慢走下楼梯。晚风吹进房间，吹动窗台上的日历。明天也该是个好天气吧。\A　　傍晚的时候，云慢慢散开了。街边的花店关上了门，留下一小串叮铃作响的风铃。路口亮起红灯，行人安静地等着。天边剩下最后一抹淡淡的蓝色。";
+}
+#private-reader .private-prompt {
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 24rem);
+  padding: 1.7rem clamp(.6rem, 4vw, 1.8rem) 1rem;
+  text-align: center;
+}
+#private-reader .private-prompt::before {
+  content: "";
+  position: absolute;
+  inset: -2rem -3rem;
+  z-index: -1;
+  background: var(--card-bg, white);
+  mask-image: radial-gradient(ellipse, #000 50%, transparent 73%);
+  backdrop-filter: blur(8px);
+}
+#private-form label {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .42rem;
+  font-size: 1.05rem;
+  color: var(--font-color);
+}
+#private-form svg { color: var(--theme-color, #49b1f5); }
+#private-form .private-row {
+  display: flex;
+  align-items: stretch;
+  margin-top: .95rem;
+  border: 1px solid rgba(128,146,165,.45);
+  border-radius: 7px;
+  overflow: hidden;
+  background: var(--card-bg, white);
+}
+#private-form .private-row:focus-within { border-color: var(--theme-color, #49b1f5); }
+#private-password {
+  flex: 1;
+  min-width: 0;
+  width: 0;
+  height: 2.65rem;
+  padding: 0 .8rem;
+  border: 0;
+  background: transparent;
+  color: var(--font-color);
+  font: inherit;
+  font-size: 16px;
+}
+#private-password::placeholder { color: var(--font-color); opacity: .65; }
+#private-form button {
+  flex: none;
+  padding: 0 1.05rem;
+  background: #287aaa;
+  color: white;
+  font-size: .97rem;
+  cursor: pointer;
+}
+#private-form button:hover { background: #21688f; }
+#private-form button:disabled { opacity: .65; cursor: wait; }
+#private-reader button:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+#private-status {
+  min-height: 1.8rem;
+  margin: .35rem 0 0;
+  color: var(--font-color);
+  font-size: .9rem;
+}
+#private-close {
+  display: block;
+  margin: 1.5rem auto 0;
+  padding: .2rem .8rem;
+  font-size: .9rem;
+  color: var(--font-color);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+@media (max-width: 520px) {
+  #private-reader .private-veil { min-height: 16rem; }
+  #private-reader .private-paper { opacity: .45; }
+}
